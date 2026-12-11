@@ -318,6 +318,7 @@ const mainPaddingStyle = fullBleedTop
 		data-review-api={reviewApiUrl || undefined}
 		data-review-project={reviewProject || undefined}
 	>
+		<Fragment set:html="<!--email_off-->" />
 		{clientRuntime && <MobileDrawer locale={locale} />}
 		
 		{showShell && navbarResolved && (
@@ -370,5 +371,6 @@ const mainPaddingStyle = fullBleedTop
 		// Custom code from client at page end (chat widgets, scripts loaded at end).
 		customBodyEnd && <Fragment set:html={customBodyEnd} />
 	}
+	<Fragment set:html="<!--/email_off-->" />
 </body>
 </html>

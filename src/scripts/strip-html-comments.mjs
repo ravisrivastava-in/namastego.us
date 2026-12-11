@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.join(process.cwd(), 'dist');
-const HTML_COMMENT_RE = /<!--(?!\s*\[if\b)[\s\S]*?-->/gi;
+// Keep Cloudflare's <!--email_off--> markers so emails are not obfuscated.
+const HTML_COMMENT_RE = /<!--(?!\s*\[if\b)(?!\/?email_off-->)[\s\S]*?-->/gi;
 
 function collectHtmlFiles(dir) {
   if (!fs.existsSync(dir)) return [];
