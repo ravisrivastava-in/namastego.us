@@ -1,0 +1,41 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Button from "@components/ui/atoms/Button.astro";
+
+interface Cta { label: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  heading: string;
+  lead?: string;
+  primary?: Cta;
+  secondary?: Cta;
+  breadcrumb?: { label: string; href: string }[];
+}
+const { title, description, eyebrow, heading, lead, primary, secondary, breadcrumb = [] } = Astro.props;
+---
+
+<Layout title={title} description={description} navbarVariant="floating" footerVariant="nova" fullBleedTop={true} locale="en" lang="en">
+  <section class="relative overflow-hidden bg-brand-dark text-brand-light">
+    <div class="ng-hero-grid absolute inset-0 opacity-[0.07]" aria-hidden="true"></div>
+    <div class="ui-container ng-wide relative pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24">
+      {breadcrumb.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-6 text-sm text-brand-light/65">
+          <a href="/" class="hover:text-tertiary">Home</a>
+          {breadcrumb.map((b) => (<><span class="mx-2" aria-hidden="true">/</span><a href={b.href} class="hover:text-tertiary">{b.label}</a></>))}
+        </nav>
+      )}
+      {eyebrow && <p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-tertiary">{eyebrow}</p>}
+      <h1 class="font-heading max-w-4xl text-[clamp(2.3rem,5.2vw,4.2rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-brand-light">{heading}</h1>
+      {lead && <p class="mt-6 max-w-2xl text-[clamp(1rem,1.4vw,1.2rem)] leading-[1.6] text-brand-light/80">{lead}</p>}
+      {(primary || secondary) && (
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          {primary && <Button href={primary.href} variant="accent">{primary.label}</Button>}
+          {secondary && <Button href={secondary.href} variant="outline" class="!border-brand-light/60 !bg-transparent !text-brand-light">{secondary.label}</Button>}
+        </div>
+      )}
+    </div>
+  </section>
+  <slot />
+</Layout>

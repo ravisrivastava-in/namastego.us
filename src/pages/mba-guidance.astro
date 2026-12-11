@@ -1,0 +1,49 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+const timeline = [
+  ["12 to 18 months before", "Research schools and countries. Take a practice GMAT or GRE. Speak to alumni."],
+  ["9 to 12 months before", "Prepare for and sit your test. Build a shortlist. Start your funding plan."],
+  ["6 to 9 months before", "Draft essays and your MBA CV. Brief your recommenders."],
+  ["Round 1 (often September to October)", "Submit early applications to your top schools."],
+  ["Round 2 (often January)", "Submit further applications. Prepare for interviews."],
+  ["After decisions", "Compare offers and scholarships, finalise funding, apply for your visa."],
+];
+const tests = [
+  ["GMAT Focus Edition", "Quantitative, verbal and data insights. Widely accepted by MBA programmes.", "https://www.mba.com"],
+  ["GRE General Test", "Accepted by most leading MBAs as an alternative to the GMAT.", "https://www.ets.org/gre.html"],
+  ["Executive Assessment", "Shorter test used for executive and some full-time MBAs.", "https://www.gmac.com/exams-and-assessments/executive-assessment"],
+  ["TOEFL and IELTS", "English tests for applicants who need to show proficiency.", "https://www.ets.org/toefl.html"],
+];
+---
+<PageShell title="MBA Admissions Guidance and Application Process | NamasteGo" description="How MBA admissions work: timeline, application rounds, GMAT and GRE, essays, recommendations, interviews and career planning." eyebrow="MBA guidance" heading="How to get into a top MBA" lead="A clear guide to the admissions process, from your first test to your final decision, with personal support whenever you need it." primary={{ label: "Get personal guidance", href: "/book-consultation/" }} secondary={{ label: "See packages", href: "/services/" }}>
+  <Section id="application-process" eyebrow="Application process" title="A typical MBA timeline" lead="Exact rounds and deadlines differ by school and year. Always check each school's official calendar." tone="white">
+    <ol class="relative grid gap-4 border-l-2 border-brand-accent/30 pl-6">
+      {timeline.map(([t, d]) => (
+        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 size-3.5 rounded-full border-2 border-white bg-brand-accent"></span><h3 class="font-heading text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-1 text-brand-dark/75">{d}</p></li>
+      ))}
+    </ol>
+  </Section>
+  <Section id="application" eyebrow="Your application" title="What a strong application includes" tone="tint">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {[["School selection", "A balanced list of reach, target and safer schools that fit your goals and budget.", "list-checks"], ["Test score", "A GMAT, GRE or Executive Assessment score that supports your profile.", "exam"], ["Essays", "Clear, honest stories about your goals, leadership and why each school.", "pen-nib"], ["MBA CV", "A one-page CV that shows impact, not just job titles.", "file-text"], ["Recommendations", "Strong letters from people who know your work.", "envelope-simple"], ["Interview", "Confident, well-prepared answers about your path and plans.", "chats-circle"]].map(([t, d, i]) => (
+        <div class="ng-card p-6"><i class={`ph ph-${i} text-3xl text-brand-accent`} aria-hidden="true"></i><h3 class="font-heading mt-3 text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p></div>
+      ))}
+    </div>
+  </Section>
+  <Section id="gmat-gre" eyebrow="GMAT and GRE guidance" title="Choosing your test" lead="Check which tests each of your target schools accepts and whether waivers are available." tone="white">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {tests.map(([t, d, url]) => (
+        <div class="ng-card flex flex-col p-6"><h3 class="font-heading text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p><a href={url} target="_blank" rel="noopener" class="mt-4 text-sm font-bold text-brand-accent hover:underline">Official site <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+      ))}
+    </div>
+  </Section>
+  <Section id="career" eyebrow="Career guidance" title="Plan the career, then the MBA" tone="light">
+    <div class="ng-prose max-w-3xl">
+      <p>Admissions committees want to know why you need an MBA now and what you will do after it. We help you define realistic post-MBA goals, research the industries and employers that hire from each school, and use official employment reports when comparing programmes.</p>
+      <p>We never promise jobs or placements. Employment outcomes depend on you, the market and each school's career services.</p>
+    </div>
+  </Section>
+  <CtaBand />
+</PageShell>

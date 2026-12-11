@@ -1,0 +1,18 @@
+# NamasteGo
+
+NamasteGo (namastego.us) is an independent guidance platform for students applying to Ivy League and leading global MBA programmes in the USA, Canada, Europe and Asia.
+
+## Key pages
+- Universities: /universities/ and /universities/ivy-league/
+- Countries: /countries/
+- MBA admissions guidance: /mba-guidance/
+- Funding, scholarships and calculators: /funding/
+- Crowdfunding: /crowdfunding/
+- Alumni and mentors: /alumni/
+- Services and packages: /services/
+- Book a consultation: /book-consultation/
+- Contact: namastego.us@gmail.com
+
+## Notes
+- NamasteGo does not guarantee admission, scholarships, funding or visas.
+- Fees are in USD. Sitemap: /sitemap-index.xml

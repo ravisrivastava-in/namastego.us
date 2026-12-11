@@ -1,0 +1,98 @@
+---
+// Working form: sends to namastego.us@gmail.com through FormSubmit (no server needed).
+// FormSubmit emails a one-time activation link to that inbox on the first submission.
+import company from "@data/global/company.json";
+
+interface Field {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel" | "number" | "select" | "textarea" | "date";
+  required?: boolean;
+  options?: string[];
+  full?: boolean;
+  placeholder?: string;
+}
+interface Props { formId: string; subject: string; fields: Field[]; submitLabel?: string; note?: string }
+const { formId, subject, fields, submitLabel = "Send", note } = Astro.props;
+const endpoint = `https://formsubmit.co/ajax/${company.email}`;
+---
+<form class="ng-form grid gap-5 sm:grid-cols-2" data-endpoint={endpoint} data-subject={subject} id={formId} novalidate>
+  {fields.map((f) => {
+    const id = `${formId}-${f.name}`;
+    return (
+      <div class={f.full || f.type === "textarea" ? "sm:col-span-2" : ""}>
+        <label for={id} class="ui-form-label mb-1.5 block text-sm font-semibold text-brand-dark">{f.label}{f.required && <span class="text-error"> *</span>}</label>
+        {f.type === "select" ? (
+          <select id={id} name={f.name} required={f.required} class="ui-form-input w-full">
+            <option value="">Select</option>
+            {f.options?.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        ) : f.type === "textarea" ? (
+          <textarea id={id} name={f.name} rows="5" required={f.required} placeholder={f.placeholder} class="ui-form-textarea w-full"></textarea>
+        ) : (
+          <input id={id} name={f.name} type={f.type ?? "text"} required={f.required} placeholder={f.placeholder} class="ui-form-input w-full" />
+        )}
+      </div>
+    );
+  })}
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <div class="sm:col-span-2">
+    <label class="flex items-start gap-3 text-sm text-brand-dark/75">
+      <input type="checkbox" name="consent" value="yes" required class="mt-1 size-4 accent-[#176b87]" />
+      <span>I agree that NamasteGo may use these details to reply to me, as set out in the <a href="/privacy-policy/" class="underline">Privacy Policy</a>. If I am under 18, my parent or guardian agrees too.</span>
+    </label>
+  </div>
+  <div class="sm:col-span-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <button type="submit" class="ui-button ui-button-primary h-12 px-7 text-base">{submitLabel}</button>
+    {note && <p class="text-sm text-brand-dark/60">{note}</p>}
+  </div>
+  <p class="ng-form-status sm:col-span-2 hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  function initForms() {
+    document.querySelectorAll<HTMLFormElement>("form.ng-form").forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = "1";
+      const status = form.querySelector<HTMLElement>(".ng-form-status")!;
+      const show = (msg: string, ok: boolean) => {
+        status.textContent = msg;
+        status.className = `ng-form-status sm:col-span-2 rounded-xl px-4 py-3 text-sm ${ok ? "bg-success-container text-on-success-container" : "bg-error-container text-on-error-container"}`;
+      };
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          show("Please fill in the required fields.", false);
+          return;
+        }
+        const data: Record<string, string> = {};
+        new FormData(form).forEach((v, k) => { data[k] = String(v); });
+        if (data._honey) return;
+        delete data._honey;
+        const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+        btn.disabled = true;
+        const label = btn.textContent;
+        btn.textContent = "Sending...";
+        try {
+          const res = await fetch(form.dataset.endpoint!, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...data, _subject: form.dataset.subject, _template: "table", _captcha: "false", page: location.pathname }),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || json.success === "false" || json.success === false) throw new Error(json.message || "Failed");
+          form.reset();
+          show("Thank you. We have received your details and will reply by email within two business days.", true);
+        } catch {
+          show("Sorry, something went wrong. Please email us at namastego.us@gmail.com.", false);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = label;
+        }
+      });
+    });
+  }
+  initForms();
+  document.addEventListener("astro:page-load", initForms);
+</script>

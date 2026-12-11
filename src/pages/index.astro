@@ -1,0 +1,196 @@
+---
+import Layout from "@layouts/Layout.astro";
+import PageBuilder from "@components/PageBuilder.astro";
+import Section from "@components/namastego/Section.astro";
+import Button from "@components/ui/atoms/Button.astro";
+import { universities } from "@data/namastego/universities";
+import { getNovaCopy } from "@utils/nova-i18n";
+
+const page = getNovaCopy("en").page;
+const ivyMba = universities.filter((u) => u.ivy && !u.school.startsWith("No "));
+const countryNames = [...new Set(universities.map((u) => u.country))];
+const year = new Date().getFullYear();
+const intakes = [year + 1, year + 2, year + 3];
+
+const destinations = [
+  { name: "USA", href: "/countries/#north-america", text: "Ivy League and top-ranked 2-year MBAs", icon: "flag" },
+  { name: "Canada", href: "/countries/#north-america", text: "Close to the US, post-study work routes", icon: "leaf" },
+  { name: "United Kingdom", href: "/countries/#europe", text: "Shorter 1-year MBAs, world-famous names", icon: "crown-simple" },
+  { name: "Europe", href: "/countries/#europe", text: "INSEAD, HEC, IESE, IMD and more", icon: "globe-hemisphere-east" },
+  { name: "Asia", href: "/countries/#asia", text: "Singapore, Hong Kong, Japan, Korea, Malaysia", icon: "compass" },
+];
+const steps = [
+  { t: "Discover", d: "Explore schools, countries and programmes that match your goals." },
+  { t: "Assess", d: "A counsellor reviews your profile and sets realistic targets." },
+  { t: "Plan", d: "Shortlist, test plan, timeline and a funding plan." },
+  { t: "Prepare", d: "Essays, CV, recommendations and interview practice." },
+  { t: "Apply", d: "Submit strong applications and track every round." },
+  { t: "Connect", d: "Meet alumni and mentors, then prepare to fly." },
+];
+const funding = [
+  ["Scholarship discovery", "magnifying-glass"],
+  ["Education loan guidance", "bank"],
+  ["Tuition and living cost planning", "calculator"],
+  ["Funding gap calculation", "chart-bar"],
+  ["Employer and sponsor options", "briefcase"],
+  ["Verified crowdfunding", "hand-heart"],
+];
+// Indian students abroad, 2025 (MEA data reported to Parliament)
+const mobility = [
+  { c: "Canada", v: 427000 }, { c: "United States", v: 255000 }, { c: "UAE", v: 253000 }, { c: "Australia", v: 196108 }, { c: "United Kingdom", v: 173190 },
+];
+const maxM = Math.max(...mobility.map((m) => m.v));
+// Annual cost of attendance, single student (official school budgets)
+const costs = [
+  { s: "Wharton (2026-27)", tuition: 87970, total: 135441 },
+  { s: "Harvard Business School (2026-27)", tuition: 84760, total: 130318 },
+];
+const maxC = Math.max(...costs.map((c) => c.total));
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+---
+
+<Layout title={page.title} description={page.description} navbarVariant="floating" footerVariant="nova" fullBleedTop={true} locale="en" lang="en">
+  <PageBuilder sections={[{ id: "hero", variant: "nova" }]} heading={page.heading} locale="en" />
+
+  <!-- Quick search -->
+  <section class="bg-brand-light pt-14 pb-4" aria-labelledby="search-title">
+    <div class="ui-container ng-wide">
+      <div class="ng-card p-6 shadow-[0_14px_40px_-24px_rgb(16_36_58/0.28)] sm:p-8">
+        <h2 id="search-title" class="font-heading text-xl font-extrabold tracking-[-0.02em] text-brand-dark">Find your business school</h2>
+        <form action="/universities/" method="get" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <label class="block text-sm font-semibold text-brand-dark">Country
+            <select name="country" class="ui-form-input mt-1.5 w-full font-normal"><option value="">All countries</option>{countryNames.map((c) => <option value={c}>{c}</option>)}</select>
+          </label>
+          <label class="block text-sm font-semibold text-brand-dark">Programme
+            <select name="programme" class="ui-form-input mt-1.5 w-full font-normal"><option value="">Any MBA</option><option value="1-year">1-year MBA</option><option value="2-year">2-year MBA</option><option value="Executive">Executive MBA</option></select>
+          </label>
+          <label class="block text-sm font-semibold text-brand-dark">University
+            <input name="q" type="text" placeholder="e.g. Wharton" class="ui-form-input mt-1.5 w-full font-normal" />
+          </label>
+          <label class="block text-sm font-semibold text-brand-dark">Intake year
+            <select name="intake" class="ui-form-input mt-1.5 w-full font-normal">{intakes.map((y) => <option value={y}>{y}</option>)}</select>
+          </label>
+          <div class="flex items-end"><button type="submit" class="ui-button ui-button-primary h-12 w-full text-base"><i class="ph ph-magnifying-glass mr-2" aria-hidden="true"></i>Search</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <PageBuilder sections={[{ id: "novaServices", variant: "default" }]} locale="en" />
+
+  <Section eyebrow="Explore universities" title="The six Ivy League MBAs" lead="Princeton and Brown do not run a full-time MBA, so we show you exactly which Ivy schools do, and strong alternatives worldwide." tone="white">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {ivyMba.map((u) => (
+        <article class="ng-card ui-card-interactive flex flex-col p-6">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-accent"><i class="ph ph-buildings" aria-hidden="true"></i>{u.country} · Ivy League</div>
+          <h3 class="font-heading mt-3 text-xl font-extrabold tracking-[-0.02em] text-brand-dark">{u.school}</h3>
+          <p class="mt-1 text-sm text-brand-dark/65">{u.name}, {u.city}</p>
+          <p class="mt-4 text-[0.95rem] text-brand-dark/80">{u.mba}{u.format ? `, ${u.format}` : ""}</p>
+          <a href={u.url} target="_blank" rel="noopener" class="mt-auto pt-5 text-sm font-bold text-brand-accent hover:underline">Official website <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </article>
+      ))}
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href="/universities/ivy-league/">Compare Ivy League schools</Button>
+      <Button href="/universities/" variant="outline">All universities</Button>
+    </div>
+  </Section>
+
+  <Section eyebrow="Global destinations" title="The best MBA for you may not be in the US" lead="We guide students to strong, safe options closer to home and around the world." tone="light">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {destinations.map((d) => (
+        <a href={d.href} class="ng-card ui-card-interactive group flex flex-col p-6">
+          <span class="grid size-12 place-items-center rounded-xl bg-brand-cream text-2xl text-brand-dark"><i class={`ph ph-${d.icon}`} aria-hidden="true"></i></span>
+          <h3 class="font-heading mt-5 text-lg font-extrabold text-brand-dark">{d.name}</h3>
+          <p class="mt-2 text-sm text-brand-dark/70">{d.text}</p>
+          <span class="mt-auto pt-4 text-sm font-bold text-brand-accent">Explore <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <Section eyebrow="How NamasteGo works" title="Six steps from dream to campus" tone="tint">
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      {steps.map((s, i) => (
+        <li class="ng-card relative p-6">
+          <span class="font-heading text-3xl font-extrabold text-tertiary">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="font-heading mt-3 text-lg font-extrabold text-brand-dark">{s.t}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-brand-dark/70">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section eyebrow="Financial guidance" title="Your education ambition should have a financial plan" lead="We help you see the full cost, find every option you qualify for and close the gap." tone="dark">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {funding.map(([t, icon]) => (
+        <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-tertiary/15 text-xl text-tertiary"><i class={`ph ph-${icon}`} aria-hidden="true"></i></span>
+          <span class="font-semibold text-brand-light">{t}</span>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href="/funding/" variant="accent">Explore Funding Options</Button>
+      <Button href="/crowdfunding/" variant="outline" class="!border-white/50 !bg-transparent !text-white">How crowdfunding works</Button>
+    </div>
+  </Section>
+
+  <Section tone="light">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <img src="/assets/images/t001-nova/t001-nova-about-team@1080.webp" alt="Student talking with a mentor online" width="1080" height="810" loading="lazy" class="aspect-[4/3] w-full rounded-[var(--rounded-lg)] object-cover" />
+      <div>
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">Global alumni network</p>
+        <h2 class="font-heading text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-brand-dark">Learn from people who have done it</h2>
+        <p class="mt-4 text-[1.05rem] leading-[1.65] text-brand-dark/70">Our verified alumni and mentors share how they chose schools, wrote essays, funded their studies and built careers abroad. They give advice, not shortcuts: no one can influence an admission decision.</p>
+        <ul class="mt-6 grid gap-3 text-brand-dark/85">
+          <li class="flex gap-3"><i class="ph ph-check-circle text-xl text-brand-accent" aria-hidden="true"></i>Filter mentors by school, country and industry</li>
+          <li class="flex gap-3"><i class="ph ph-check-circle text-xl text-brand-accent" aria-hidden="true"></i>Book one-to-one advice sessions</li>
+          <li class="flex gap-3"><i class="ph ph-check-circle text-xl text-brand-accent" aria-hidden="true"></i>Career and business connections after your MBA</li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3"><Button href="/alumni/">Meet the network</Button><Button href="/alumni/#become-a-mentor" variant="outline">Become a mentor</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section eyebrow="Data and insights" title="The numbers behind your decision" lead="Every figure links to its source. Check the latest numbers on official sites before you decide." tone="white">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <figure class="ng-card p-6 sm:p-8">
+        <figcaption class="font-heading text-lg font-extrabold text-brand-dark">Canada, not the US, hosts the most Indian students</figcaption>
+        <p class="mt-1 text-sm text-brand-dark/60">Indian students abroad by country, 2025 (schools and universities)</p>
+        <div class="mt-6 grid gap-3">
+          {mobility.map((m, i) => (
+            <div class="grid grid-cols-[7.5rem_1fr] items-center gap-3 text-sm">
+              <span class="text-right text-brand-dark/80">{m.c}</span>
+              <div class="flex items-center gap-2">
+                <div class={`h-6 rounded ${i === 0 ? "bg-brand-accent" : "bg-brand-dark/20"}`} style={`width:${(m.v / maxM) * 78}%`}></div>
+                <span class="whitespace-nowrap font-semibold text-brand-dark">{(m.v / 100000).toFixed(2)} lakh</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-xs text-brand-dark/55">Source: Ministry of External Affairs data reported to Parliament, 2025, via <a class="underline" href="https://www.freepressjournal.in/education/over-188-lakh-indian-students-abroad-mea-flags-deportations-ramps-up-safety-measures" target="_blank" rel="noopener">Free Press Journal</a>.</p>
+      </figure>
+      <figure class="ng-card p-6 sm:p-8">
+        <figcaption class="font-heading text-lg font-extrabold text-brand-dark">A top US MBA costs over $130,000 a year</figcaption>
+        <p class="mt-1 text-sm text-brand-dark/60">Annual cost of attendance for a single student: tuition vs everything else</p>
+        <div class="mt-6 grid gap-5">
+          {costs.map((c) => (
+            <div class="text-sm">
+              <div class="mb-1.5 flex justify-between"><span class="font-semibold text-brand-dark">{c.s}</span><span class="font-semibold text-brand-dark">{usd(c.total)}</span></div>
+              <div class="flex h-7 overflow-hidden rounded" style={`width:${(c.total / maxC) * 100}%`}>
+                <div class="bg-brand-dark" style={`width:${(c.tuition / c.total) * 100}%`} title={`Tuition ${usd(c.tuition)}`}></div>
+                <div class="bg-tertiary" style={`width:${(1 - c.tuition / c.total) * 100}%`} title={`Living and other costs ${usd(c.total - c.tuition)}`}></div>
+              </div>
+              <div class="mt-1 flex justify-between text-xs text-brand-dark/60"><span>Tuition {usd(c.tuition)}</span><span>Living, fees and insurance {usd(c.total - c.tuition)}</span></div>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-xs text-brand-dark/55">Sources: <a class="underline" href="https://mba.wharton.upenn.edu/financing-mba/tuition/" target="_blank" rel="noopener">Wharton</a>; <a class="underline" href="https://www.gmac.com/resources/learners/how-to-apply/scholarships-financing/harvard-mba-cost" target="_blank" rel="noopener">GMAC</a> and <a class="underline" href="https://www.f1gmat.com/harvard-mba-cost-funding-tips" target="_blank" rel="noopener">F1GMAT</a> (HBS budget). Figures per academic year.</p>
+      </figure>
+    </div>
+    <div class="mt-8"><Button href="/funding/#calculator" variant="outline">Estimate your own MBA cost</Button></div>
+  </Section>
+
+  <PageBuilder sections={[{ id: "faq3", variant: "default" }]} locale="en" />
+</Layout>

@@ -1,0 +1,31 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  tone?: "light" | "white" | "tint" | "dark";
+  center?: boolean;
+  class?: string;
+}
+const { id, eyebrow, title, lead, tone = "light", center = false, class: extra = "" } = Astro.props;
+const toneClass = {
+  light: "bg-brand-light text-brand-dark",
+  white: "bg-white text-brand-dark",
+  tint: "bg-brand-cream text-brand-dark",
+  dark: "bg-brand-dark text-brand-light",
+}[tone];
+const dark = tone === "dark";
+---
+<section id={id} class={`py-[clamp(4rem,8vw,6.5rem)] ${toneClass} ${extra}`}>
+  <div class="ui-container ng-wide">
+    {(eyebrow || title || lead) && (
+      <div class={`mb-10 lg:mb-14 ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
+        {eyebrow && <p class={`mb-3 text-xs font-bold uppercase tracking-[0.18em] ${dark ? "text-tertiary" : "text-brand-accent"}`}>{eyebrow}</p>}
+        {title && <h2 class={`font-heading text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em] ${dark ? "text-brand-light" : "text-brand-dark"}`}>{title}</h2>}
+        {lead && <p class={`mt-4 text-[1.05rem] leading-[1.65] ${dark ? "text-brand-light/75" : "text-brand-dark/70"}`}>{lead}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

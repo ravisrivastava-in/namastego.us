@@ -1,0 +1,27 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import LeadForm from "@components/namastego/LeadForm.astro";
+---
+<PageShell title="Create Your Student Profile | NamasteGo" description="Register your interest and create your NamasteGo student profile for personalised MBA guidance." eyebrow="Student registration" heading="Create your student profile" lead="Share your basics and we will set up your profile and recommend next steps. Your online student dashboard is opening soon; we will email you when it is ready.">
+  <Section tone="light">
+    <div class="ng-card p-6 sm:p-8">
+      <LeadForm formId="register" subject="NamasteGo: new student registration" submitLabel="Create my profile" fields={[
+        { name: "name", label: "Full name", required: true },
+        { name: "email", label: "Email", type: "email", required: true },
+        { name: "phone", label: "Mobile number", type: "tel", required: true },
+        { name: "country", label: "Country of residence", required: true },
+        { name: "education", label: "Current education level", type: "select", required: true, options: ["High school", "Undergraduate student", "Bachelor's degree", "Master's degree", "Other"] },
+        { name: "grad_year", label: "Graduation year", type: "number", required: true },
+        { name: "experience", label: "Work experience (years)", type: "number", required: true },
+        { name: "degree", label: "Preferred degree", type: "select", required: true, options: ["MBA", "Executive MBA", "Master in Management", "Master in Finance", "Other"] },
+        { name: "pref_country", label: "Preferred countries" },
+        { name: "target_uni", label: "Target universities" },
+        { name: "intake", label: "Preferred intake", type: "select", options: ["2027", "2028", "2029", "Not sure"] },
+        { name: "budget", label: "Approximate budget (USD)", type: "select", options: ["Under $50,000", "$50,000 to $100,000", "$100,000 to $200,000", "Over $200,000", "Not sure"] },
+        { name: "funding_help", label: "Interested in funding help?", type: "select", options: ["Yes", "No"] },
+      ]} />
+      <p class="mt-6 text-sm text-brand-dark/55">We never ask for passport, ID or bank details at registration.</p>
+    </div>
+  </Section>
+</PageShell>

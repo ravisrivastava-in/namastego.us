@@ -1,0 +1,39 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+const values = [
+  ["Honesty first", "We never promise admissions, scholarships, visas or jobs. We tell you where you really stand.", "handshake"],
+  ["Student safety", "We only recommend reputable schools and safe destinations. We do not send students to countries in war or war-like conditions.", "shield-check"],
+  ["Quality over volume", "Careful, personal guidance, not cheap mass placements that cut corners.", "medal"],
+  ["Global, not US-only", "Your best fit may be in Boston, Toronto, London or Singapore. We look at all of them.", "globe-hemisphere-west"],
+  ["Community", "Today's students become tomorrow's mentors and help the next class.", "users-three"],
+];
+const gaps = ["Clear information about international universities", "Understanding of admission requirements", "Knowledge of application processes abroad", "Access to experienced mentors and alumni", "Financial planning and funding guidance", "Awareness of scholarships and education loans", "Knowledge of alternative destinations", "Personal help throughout the journey"];
+---
+<PageShell title="About NamasteGo | Global MBA Admissions Guidance" description="NamasteGo is an independent guidance platform that helps ambitious students reach Ivy League and leading global business schools." eyebrow="About NamasteGo" heading="Talent, not geography, should decide who gets a world-class education" lead="NamasteGo is an independent guidance platform. We connect ambitious students with leading business schools, alumni, mentors and funding options around the world." primary={{ label: "Book a Consultation", href: "/book-consultation/" }} secondary={{ label: "Meet our founder", href: "/founder/" }}>
+  <Section eyebrow="Why we exist" title="Many capable students never apply" lead="They have the ability and the ambition, but not the information, guidance or funding plan. NamasteGo closes that gap." tone="white">
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {gaps.map((g) => <li class="ng-card flex gap-3 p-5 text-brand-dark/85"><i class="ph ph-x-circle mt-0.5 text-xl text-error" aria-hidden="true"></i><span>Lack of {g.charAt(0).toLowerCase() + g.slice(1)}</span></li>)}
+    </ul>
+  </Section>
+  <Section tone="light">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="ng-card p-8"><p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">Our vision</p><p class="font-heading mt-3 text-2xl font-extrabold leading-snug text-brand-dark">A world where talent, not geography or family wealth, decides who gets a world-class business education.</p></div>
+      <div class="ng-card p-8"><p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">Our mission</p><p class="font-heading mt-3 text-2xl font-extrabold leading-snug text-brand-dark">To give every ambitious student honest information, expert guidance, a realistic funding plan and a global network, from the first school search to the first day on campus.</p></div>
+    </div>
+  </Section>
+  <Section eyebrow="Our values" title="What we stand for" tone="tint">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {values.map(([t, d, i]) => <div class="ng-card p-6"><i class={`ph ph-${i} text-3xl text-brand-accent`} aria-hidden="true"></i><h3 class="font-heading mt-4 text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm leading-relaxed text-brand-dark/70">{d}</p></div>)}
+    </div>
+  </Section>
+  <Section eyebrow="Independent" title="Clear about who we are" tone="white">
+    <div class="ng-prose max-w-3xl">
+      <p>NamasteGo is an independent guidance and support platform. We have no formal partnership with the universities listed on this site, and we have no influence over admission committees.</p>
+      <p>We keep four things clearly separate: official university information (always linked to the source), our own guidance, third-party financial products, and the personal opinions of independent mentors.</p>
+      <p>Financial, immigration, tax and legal questions are referred to qualified professionals.</p>
+    </div>
+  </Section>
+  <CtaBand />
+</PageShell>

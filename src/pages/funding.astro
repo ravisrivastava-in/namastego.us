@@ -1,0 +1,131 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+import Button from "@components/ui/atoms/Button.astro";
+const costRows = [
+  { school: "Harvard Business School", country: "USA", tuition: "$84,760 per year (2026-27)", total: "$130,318 per year, single student", src: [["GMAC", "https://www.gmac.com/resources/learners/how-to-apply/scholarships-financing/harvard-mba-cost"], ["F1GMAT", "https://www.f1gmat.com/harvard-mba-cost-funding-tips"]] },
+  { school: "Wharton (UPenn)", country: "USA", tuition: "$87,970 per year (2026-27)", total: "$135,441 per year", src: [["Wharton", "https://mba.wharton.upenn.edu/financing-mba/tuition/"]] },
+  { school: "INSEAD", country: "France / Singapore", tuition: "€109,860 for the whole 10-month MBA (Aug 2026 and Jan 2027 intakes)", total: "Living costs extra", src: [["INSEAD", "https://www.insead.edu/master-programmes/mba/financing"]] },
+  { school: "NUS Business School", country: "Singapore", tuition: "S$99,953 incl. GST for the whole programme (Aug 2026 intake)", total: "Living costs extra", src: [["NUS", "https://mba.nus.edu.sg/admissions-and-funding"]] },
+];
+const fields = [
+  ["tuition", "Tuition per year (USD)", 85000], ["years", "Programme length (years)", 2], ["housing", "Housing per year", 21000], ["food", "Food per year", 9000],
+  ["transport", "Transport per year", 1000], ["insurance", "Health insurance per year", 5000], ["travel", "Travel (total)", 3000], ["other", "Books, fees and other (per year)", 6000],
+] as const;
+const gapFields = [["g-total", "Total estimated cost (USD)"], ["g-savings", "Personal savings"], ["g-family", "Family contribution"], ["g-scholar", "Confirmed scholarships"], ["g-loan", "Approved education loan"], ["g-sponsor", "Confirmed sponsorship"]] as const;
+---
+<PageShell title="MBA Funding, Scholarships and Cost Calculator | NamasteGo" description="Plan how to pay for your MBA: cost calculator, funding gap calculator, scholarships, education loans, sponsorship and crowdfunding guidance." eyebrow="Scholarships and funding" heading="Your education ambition should have a financial plan" lead="See the real cost of your MBA, find the funding you qualify for and work out the gap you still need to close." primary={{ label: "Use the calculators", href: "#calculator" }} secondary={{ label: "Book a funding review", href: "/book-consultation/?package=Funding%20plan%20review" }}>
+  <Section eyebrow="Funding sources" title="Use them in this order" tone="white">
+    <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+      {[["Scholarships and fellowships", "Merit and need-based awards from schools, governments and foundations. Many schools consider you automatically.", "trophy"], ["Education loans", "From licensed banks and lenders in India and abroad. We explain options; we never lend or promise approval.", "bank"], ["Employer sponsorship", "Some employers fund all or part of an MBA. We help you make the case.", "briefcase"], ["Savings and family", "Planned in your funding gap, so you know exactly what is needed.", "piggy-bank"], ["Verified crowdfunding", "A campaign for the remaining gap, published only after we verify your offer.", "hand-heart"]].map(([t, d, i], n) => (
+        <li class="ng-card p-6"><span class="text-xs font-bold text-tertiary">STEP {n + 1}</span><i class={`ph ph-${i} mt-2 block text-3xl text-brand-accent`} aria-hidden="true"></i><h3 class="font-heading mt-3 text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p></li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="calculator" eyebrow="MBA cost calculator" title="Estimate your total cost" lead="Start from the sample figures (close to a top US MBA) and change them for your school." tone="tint">
+    <div class="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+      <form id="cost-form" class="ng-card grid gap-4 p-6 sm:grid-cols-2" onsubmit="return false">
+        {fields.map(([id, label, v]) => (
+          <label class="text-sm font-semibold text-brand-dark">{label}<input id={`c-${id}`} type="number" min="0" step={id === "years" ? "0.5" : "100"} value={v} class="ui-form-input mt-1.5 w-full font-normal" /></label>
+        ))}
+      </form>
+      <div class="ng-card p-6 sm:p-8">
+        <p class="text-sm font-semibold text-brand-dark/65">Estimated total cost</p>
+        <p id="c-total" class="font-heading mt-1 text-4xl font-extrabold text-brand-dark">$0</p>
+        <div id="c-bars" class="mt-6 grid gap-3"></div>
+        <p class="mt-6 text-xs text-brand-dark/55">An estimate only. Use each school's official cost of attendance and your own budget.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="funding-gap" eyebrow="Funding gap calculator" title="How much do you still need?" lead="Only count money that is confirmed. Unapproved loans or hoped-for scholarships do not count yet." tone="white">
+    <div class="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+      <form class="ng-card grid gap-4 p-6 sm:grid-cols-2" onsubmit="return false">
+        {gapFields.map(([id, label]) => (
+          <label class="text-sm font-semibold text-brand-dark">{label}<input id={id} type="number" min="0" step="100" value={id === "g-total" ? 260000 : 0} class="ui-form-input mt-1.5 w-full font-normal" /></label>
+        ))}
+        <button type="button" id="g-copy" class="ui-button ui-button-outline h-11 sm:col-span-2">Use total from cost calculator</button>
+      </form>
+      <div class="ng-card p-6 sm:p-8">
+        <div class="grid grid-cols-2 gap-4">
+          <div><p class="text-sm text-brand-dark/65">Total budget</p><p id="g-out-total" class="font-heading text-2xl font-extrabold text-brand-dark">$0</p></div>
+          <div><p class="text-sm text-brand-dark/65">Confirmed funding</p><p id="g-out-conf" class="font-heading text-2xl font-extrabold text-success">$0</p></div>
+          <div><p class="text-sm text-brand-dark/65">Remaining gap</p><p id="g-out-gap" class="font-heading text-2xl font-extrabold text-error">$0</p></div>
+          <div><p class="text-sm text-brand-dark/65">Costs covered</p><p id="g-out-pct" class="font-heading text-2xl font-extrabold text-brand-dark">0%</p></div>
+        </div>
+        <div class="mt-6 h-4 overflow-hidden rounded-full bg-brand-cream" role="img" aria-label="Share of costs covered"><div id="g-bar" class="h-full rounded-full bg-success" style="width:0%"></div></div>
+        <div class="mt-6 flex flex-wrap gap-3"><Button href="/book-consultation/?package=Funding%20plan%20review">Get help closing the gap</Button><Button href="/crowdfunding/" variant="outline">Crowdfunding</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="costs" eyebrow="Sample costs" title="What top MBAs cost" lead="Figures from official school pages and published cost reports, in each school's own currency." tone="light">
+    <div class="overflow-x-auto rounded-[var(--rounded-lg)] border border-brand-dark/10 bg-white">
+      <table class="ng-table min-w-[48rem]">
+        <thead><tr><th>School</th><th>Country</th><th>Tuition</th><th>Full cost of attendance</th><th>Source</th></tr></thead>
+        <tbody>{costRows.map((r) => <tr><td class="font-semibold text-brand-dark">{r.school}</td><td>{r.country}</td><td>{r.tuition}</td><td>{r.total}</td><td>{r.src.map(([l, u], i) => <>{i > 0 && ", "}<a href={u} target="_blank" rel="noopener">{l}</a></>)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-brand-dark/55">Checked December 2026. Fees change every year: confirm on the official school website.</p>
+  </Section>
+
+  <Section id="scholarships" eyebrow="Scholarships and loans" title="Where to look" tone="white">
+    <div class="grid gap-5 md:grid-cols-3">
+      <div class="ng-card p-6"><h3 class="font-heading text-lg font-extrabold text-brand-dark">School scholarships</h3><p class="mt-2 text-sm text-brand-dark/70">Most business schools offer merit and need-based fellowships. Some consider every applicant automatically; others need a separate application. Check each school's financial aid page.</p></div>
+      <div class="ng-card p-6"><h3 class="font-heading text-lg font-extrabold text-brand-dark">Government and foundation awards</h3><p class="mt-2 text-sm text-brand-dark/70">National and international programmes, such as Chevening (UK) and Fulbright-Nehru (US-India), have their own rules and deadlines. Always apply through the official site.</p></div>
+      <div class="ng-card p-6"><h3 class="font-heading text-lg font-extrabold text-brand-dark">Education loans</h3><p class="mt-2 text-sm text-brand-dark/70">Indian banks, NBFCs and international lenders offer MBA loans. Compare interest, collateral and co-signer rules. NamasteGo is not a lender and may receive referral fees, which we always disclose.</p></div>
+    </div>
+  </Section>
+  <CtaBand title="Build your funding plan" text="We turn your cost estimate into a realistic plan with scholarships, loans and sponsorship." label="Book a funding review" href="/book-consultation/?package=Funding%20plan%20review" />
+</PageShell>
+
+<script>
+  const fmt = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const val = (id: string) => Math.max(0, Number((document.getElementById(id) as HTMLInputElement | null)?.value || 0));
+  function calcCost() {
+    if (!document.getElementById("c-total")) return 0;
+    const y = val("c-years") || 1;
+    const parts: [string, number, string][] = [
+      ["Tuition", val("c-tuition") * y, "bg-brand-dark"],
+      ["Housing", val("c-housing") * y, "bg-brand-accent"],
+      ["Food", val("c-food") * y, "bg-brand-accent/70"],
+      ["Transport", val("c-transport") * y, "bg-brand-accent/50"],
+      ["Health insurance", val("c-insurance") * y, "bg-tertiary"],
+      ["Travel", val("c-travel"), "bg-tertiary/70"],
+      ["Books, fees and other", val("c-other") * y, "bg-brand-dark/40"],
+    ];
+    const total = parts.reduce((s, p) => s + p[1], 0);
+    document.getElementById("c-total")!.textContent = fmt(total);
+    const max = Math.max(...parts.map((p) => p[1]), 1);
+    document.getElementById("c-bars")!.innerHTML = parts.map(([l, v, c]) =>
+      `<div class="grid grid-cols-[9rem_1fr] items-center gap-3 text-sm"><span class="text-brand-dark/75">${l}</span><div class="flex items-center gap-2"><div class="h-5 rounded ${c}" style="width:${(v / max) * 70}%"></div><span class="whitespace-nowrap font-semibold text-brand-dark">${fmt(v)}</span></div></div>`).join("");
+    return total;
+  }
+  function calcGap() {
+    if (!document.getElementById("g-out-total")) return;
+    const total = val("g-total");
+    const conf = ["g-savings", "g-family", "g-scholar", "g-loan", "g-sponsor"].reduce((s, id) => s + val(id), 0);
+    const gap = Math.max(0, total - conf);
+    const pct = total ? Math.min(100, (conf / total) * 100) : 0;
+    document.getElementById("g-out-total")!.textContent = fmt(total);
+    document.getElementById("g-out-conf")!.textContent = fmt(conf);
+    document.getElementById("g-out-gap")!.textContent = fmt(gap);
+    document.getElementById("g-out-pct")!.textContent = `${pct.toFixed(0)}%`;
+    (document.getElementById("g-bar") as HTMLElement).style.width = `${pct}%`;
+  }
+  function initCalc() {
+    if (!document.getElementById("c-total")) return;
+    document.querySelectorAll("input[id^='c-']").forEach((el) => el.addEventListener("input", calcCost));
+    document.querySelectorAll("input[id^='g-']").forEach((el) => el.addEventListener("input", calcGap));
+    document.getElementById("g-copy")?.addEventListener("click", () => {
+      (document.getElementById("g-total") as HTMLInputElement).value = String(Math.round(calcCost()));
+      calcGap();
+    });
+    calcCost();
+    calcGap();
+  }
+  initCalc();
+  document.addEventListener("astro:page-load", initCalc);
+</script>

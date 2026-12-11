@@ -1,0 +1,48 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+import { countries } from "@data/namastego/countries";
+import { universities } from "@data/namastego/universities";
+const regions = [
+  { id: "north-america", name: "North America" as const },
+  { id: "europe", name: "Europe" as const },
+  { id: "asia", name: "Asia" as const },
+];
+const schoolsIn = (name: string) => {
+  const key = name === "United States" ? "USA" : name === "United Kingdom" ? "UK" : name;
+  return universities.filter((u) => u.country === key && !u.school.startsWith("No ")).map((u) => u.school);
+};
+---
+<PageShell title="Study an MBA Abroad: Countries | NamasteGo" description="Compare MBA destinations: USA, Canada, UK, France, Spain, Germany, Netherlands, Switzerland, Ireland, Singapore, Hong Kong, Japan, South Korea and Malaysia." eyebrow="Explore countries" heading="Where in the world should you do your MBA?" lead="The US is home to the Ivy League, but it is not the only path. Compare destinations across North America, Europe and Asia." primary={{ label: "Get country advice", href: "/book-consultation/" }}>
+  <Section tone="tint">
+    <div class="ng-card flex gap-4 p-6">
+      <i class="ph ph-shield-warning text-3xl text-warning" aria-hidden="true"></i>
+      <div><h2 class="font-heading text-lg font-extrabold text-brand-dark">Student safety comes first</h2><p class="mt-1 text-brand-dark/75">NamasteGo does not recommend study in countries facing war or war-like conditions. We check official travel advisories before advising any student. Visa and immigration rules change often: always confirm them on the official government sites linked below.</p></div>
+    </div>
+  </Section>
+  {regions.map((r, idx) => (
+    <Section id={r.id} eyebrow={r.name} title={`MBA destinations in ${r.name}`} tone={idx % 2 ? "white" : "light"}>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {countries.filter((c) => c.region === r.name).map((c) => {
+          const schools = schoolsIn(c.name);
+          return (
+            <article id={c.slug} class="ng-card flex flex-col p-6">
+              <h3 class="font-heading text-xl font-extrabold text-brand-dark">{c.name}</h3>
+              <p class="mt-2 text-brand-dark/80">{c.why}</p>
+              <dl class="mt-4 grid gap-3 text-sm">
+                <div><dt class="font-semibold text-brand-dark">MBA format</dt><dd class="text-brand-dark/70">{c.mbaStyle}</dd></div>
+                {schools.length > 0 && <div><dt class="font-semibold text-brand-dark">Schools in our directory</dt><dd class="text-brand-dark/70">{schools.join(", ")}</dd></div>}
+              </dl>
+              <div class="mt-auto flex flex-col gap-2 pt-5 text-sm">
+                <a href={c.visaUrl} target="_blank" rel="noopener" class="font-bold text-brand-accent hover:underline">Official visa information: {c.visaLabel} <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                <a href={`/universities/?country=${encodeURIComponent(c.name === "United States" ? "USA" : c.name === "United Kingdom" ? "UK" : c.name)}`} class="font-semibold text-brand-dark hover:underline">See schools in {c.name} <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </Section>
+  ))}
+  <CtaBand title="Compare destinations with a counsellor" text="We weigh cost, safety, career goals and visa routes to find the country that fits you." />
+</PageShell>

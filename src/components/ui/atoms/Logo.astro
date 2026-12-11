@@ -1,0 +1,42 @@
+---
+import companyRaw from '@data/global/company.json';
+import type { CompanyConfig } from '@/types/config';
+
+const company = companyRaw as CompanyConfig;
+
+interface Props {
+	variant?: "light" | "dark" | "inherit";
+	showText?: boolean;
+	className?: string;
+	/** `compact`, smaller mark and type for the nav bar */
+	density?: "default" | "compact";
+}
+
+const { variant = "dark", showText = true, className = "", density = "default" } = Astro.props;
+
+// NamasteGo logo, Option C (graduation cap). Drawn inline so it stays crisp and
+// switches colours on light and dark backgrounds.
+const onDark = variant === "light";
+const cap = onDark ? "#FFFFFF" : "#10243A";
+const base = onDark ? "#5FA8C2" : "#176B87";
+const gold = "#C8A96B";
+const word = onDark ? "#FFFFFF" : "#10243A";
+const go = onDark ? "#C8A96B" : "#176B87";
+const markSize = density === "compact" ? 38 : 46;
+const textSize = density === "compact" ? "1.35rem" : "1.6rem";
+---
+
+<div class={`flex items-center ${density === "compact" ? "gap-2" : "gap-2.5"} ${className}`} aria-label={company.name}>
+	<svg width={markSize} height={markSize} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+		<path d="M34 58 V80 C34 92 86 92 86 80 V58 L60 70 Z" fill={base} />
+		<polygon points="60,22 112,46 60,70 8,46" fill={cap} />
+		<path d="M60 46 L100 54 V80" fill="none" stroke={gold} stroke-width="4" stroke-linecap="round" />
+		<circle cx="100" cy="86" r="6" fill={gold} />
+		<path d="M28 104 L60 92 L92 104" fill="none" stroke={gold} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+	{showText && (
+		<span class="font-heading font-extrabold leading-none" style={`font-size:${textSize};letter-spacing:-0.02em;color:${word}`}>
+			Namaste<span style={`color:${go}`}>Go</span>
+		</span>
+	)}
+</div>

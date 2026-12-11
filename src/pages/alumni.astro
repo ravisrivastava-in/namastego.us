@@ -1,0 +1,45 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import LeadForm from "@components/namastego/LeadForm.astro";
+---
+<PageShell title="Alumni and Mentor Network | NamasteGo" description="Connect with verified MBA alumni and professionals for honest advice on schools, applications, funding and careers abroad." eyebrow="Alumni and mentor network" heading="Advice from people who have walked the path" lead="Our mentors are real alumni and professionals who volunteer their experience. They share advice, not shortcuts." primary={{ label: "Request a mentor", href: "#request" }} secondary={{ label: "Become a mentor", href: "#become-a-mentor" }}>
+  <Section eyebrow="What mentors help with" title="Real experience, shared honestly" tone="white">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[["Choosing schools", "What life and learning are really like at their school.", "buildings"], ["Applications", "How they approached essays, tests and interviews.", "pen-nib"], ["Funding", "How they paid for their MBA and what they wish they had known.", "coins"], ["Careers and business", "Industries, roles and business connections after the MBA.", "briefcase"]].map(([t, d, i]) => (
+        <div class="ng-card p-6"><i class={`ph ph-${i} text-3xl text-brand-accent`} aria-hidden="true"></i><h3 class="font-heading mt-3 text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p></div>
+      ))}
+    </div>
+    <div class="mt-8 ng-card flex gap-4 p-6">
+      <i class="ph ph-info text-2xl text-brand-accent" aria-hidden="true"></i>
+      <p class="text-brand-dark/80">Mentors join only with their written consent, and every profile is verified. Mentors share personal opinions and cannot influence any admission decision.</p>
+    </div>
+  </Section>
+  <Section id="request" eyebrow="For students" title="Request a mentor" lead="Tell us what you need and we will match you with a verified mentor by school, country or industry." tone="tint">
+    <div class="ng-card p-6 sm:p-8">
+      <LeadForm formId="mentee" subject="NamasteGo: mentor request" submitLabel="Request a mentor" fields={[
+        { name: "name", label: "Full name", required: true },
+        { name: "email", label: "Email", type: "email", required: true },
+        { name: "target", label: "Target schools or countries" },
+        { name: "industry", label: "Industry of interest" },
+        { name: "topic", label: "What would you like help with?", type: "textarea", required: true },
+      ]} />
+    </div>
+  </Section>
+  <Section id="become-a-mentor" eyebrow="For alumni" title="Become a NamasteGo mentor" lead="Give a few hours a month to help the next generation of global business leaders." tone="white">
+    <div class="ng-card p-6 sm:p-8">
+      <LeadForm formId="mentor" subject="NamasteGo: mentor application" submitLabel="Apply as a mentor" fields={[
+        { name: "name", label: "Full name", required: true },
+        { name: "email", label: "Email", type: "email", required: true },
+        { name: "designation", label: "Current role and company", required: true },
+        { name: "university", label: "University and degree", required: true },
+        { name: "grad_year", label: "Graduation year", type: "number" },
+        { name: "country", label: "Country you live in" },
+        { name: "industry", label: "Industry" },
+        { name: "availability", label: "Availability", type: "select", options: ["1 to 2 hours a month", "3 to 5 hours a month", "More than 5 hours a month"] },
+        { name: "linkedin", label: "LinkedIn profile URL", full: true },
+        { name: "interests", label: "Mentoring interests", type: "textarea" },
+      ]} />
+    </div>
+  </Section>
+</PageShell>

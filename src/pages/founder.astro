@@ -1,0 +1,36 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+---
+<PageShell title="James Anderson, Founder | NamasteGo" description="Meet James Anderson, Founder of NamasteGo, and read his vision for honest, global MBA guidance." eyebrow="Our founder" heading="James Anderson" lead="Founder, NamasteGo.us" breadcrumb={[{ label: "About", href: "/about/" }, { label: "Founder", href: "/founder/" }]}>
+  <Section tone="white">
+    <div class="grid gap-10 lg:grid-cols-[18rem_1fr]">
+      <div>
+        <div class="grid aspect-[4/5] w-full place-items-center rounded-[var(--rounded-lg)] bg-brand-cream text-brand-dark/40" data-photo-slot>
+          <div class="text-center"><span class="font-heading block text-6xl font-extrabold text-brand-dark/25">JA</span><span class="mt-2 block text-sm">Founder photo</span></div>
+        </div>
+        <p class="mt-4 font-heading text-lg font-extrabold text-brand-dark">James Anderson</p>
+        <p class="text-sm text-brand-dark/65">Founder, NamasteGo</p>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">A message from our founder</p>
+        <blockquote class="font-heading mt-4 text-[clamp(1.35rem,2.4vw,1.9rem)] font-bold leading-[1.35] tracking-[-0.02em] text-brand-dark">
+          "I started NamasteGo because too many capable students give up on a top MBA before they even apply. They lack the right information, the right advice or a plan to pay for it. Our job is to close that gap honestly. We will never promise an admission. We will promise to help you put forward your strongest application, find every funding option you qualify for and connect you with people who have walked the path before you."
+        </blockquote>
+        <p class="mt-5 font-semibold text-brand-dark">James Anderson, Founder, NamasteGo.us</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2">
+          <div class="ng-card p-6"><h2 class="font-heading text-lg font-extrabold text-brand-dark">Vision</h2><p class="mt-2 text-brand-dark/75">A world where talent, not geography or family wealth, decides who gets a world-class business education.</p></div>
+          <div class="ng-card p-6"><h2 class="font-heading text-lg font-extrabold text-brand-dark">Mission</h2><p class="mt-2 text-brand-dark/75">Honest information, expert guidance, a realistic funding plan and a global network for every ambitious student.</p></div>
+        </div>
+        <h2 class="font-heading mt-10 text-xl font-extrabold text-brand-dark">The promise behind NamasteGo</h2>
+        <ul class="mt-4 grid gap-3 text-brand-dark/80">
+          <li class="flex gap-3"><i class="ph ph-check-circle text-xl text-brand-accent" aria-hidden="true"></i>Your Ambition. Our Guidance. A World of Opportunities.</li>
+          <li class="flex gap-3"><i class="ph ph-check-circle text-xl text-brand-accent" aria-hidden="true"></i>No false guarantees, ever.</li>
+          <li class="flex gap-3"><i class="ph ph-check-circle text-xl text-brand-accent" aria-hidden="true"></i>Every student gets a plan they can actually follow, including how to pay for it.</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+  <CtaBand title="Start your journey with NamasteGo" />
+</PageShell>

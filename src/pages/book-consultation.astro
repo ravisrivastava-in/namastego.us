@@ -1,0 +1,40 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import LeadForm from "@components/namastego/LeadForm.astro";
+import { packages } from "@data/namastego/packages";
+---
+<PageShell title="Book a Consultation | NamasteGo" description="Book an MBA admissions consultation with NamasteGo. Tell us your goals and we will confirm a time by email." eyebrow="Book a consultation" heading="Let's map your route to a top MBA" lead="Tell us about yourself. A counsellor will confirm your session time by email, usually within two business days.">
+  <Section tone="light">
+    <div class="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div class="ng-card p-6 sm:p-8">
+        <LeadForm formId="booking" subject="NamasteGo: consultation booking" submitLabel="Request my consultation" note="Fees are in USD. Pay by PayPal, card or Apple Pay once your session is confirmed." fields={[
+          { name: "name", label: "Full name", required: true },
+          { name: "email", label: "Email", type: "email", required: true },
+          { name: "phone", label: "Mobile number (with country code)", type: "tel", required: true },
+          { name: "country", label: "Country of residence", required: true },
+          { name: "package", label: "Service", type: "select", options: [...packages.map((p) => p.name), "One-off consultation", "Funding plan review", "Not sure yet"] },
+          { name: "education", label: "Current education level", type: "select", options: ["High school", "Undergraduate student", "Bachelor's degree", "Master's degree", "Other"] },
+          { name: "experience", label: "Work experience (years)", type: "number" },
+          { name: "target", label: "Target countries or schools" },
+          { name: "intake", label: "Preferred intake", type: "select", options: ["2027", "2028", "2029", "Not sure"] },
+          { name: "preferred_date", label: "Preferred date", type: "date" },
+          { name: "goals", label: "Your goals and questions", type: "textarea" },
+        ]} />
+      </div>
+      <aside class="grid content-start gap-4">
+        <div class="ng-card p-6"><p class="font-heading text-lg font-extrabold text-brand-dark">What happens next</p><ol class="mt-3 grid gap-2 text-sm text-brand-dark/75"><li>1. We confirm a time by email.</li><li>2. You pay securely if the session is paid.</li><li>3. You meet your counsellor online.</li><li>4. You get a written plan.</li></ol></div>
+        <div class="ng-card p-6 text-sm text-brand-dark/75">Students under 18: please book with a parent or guardian. See our <a href="/refund-policy/" class="underline">refund policy</a>.</div>
+      </aside>
+    </div>
+  </Section>
+</PageShell>
+<script>
+  function prefill() {
+    const p = new URLSearchParams(location.search).get("package");
+    const sel = document.getElementById("booking-package") as HTMLSelectElement | null;
+    if (p && sel) [...sel.options].forEach((o) => { if (o.value === p) sel.value = p; });
+  }
+  prefill();
+  document.addEventListener("astro:page-load", prefill);
+</script>

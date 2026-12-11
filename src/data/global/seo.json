@@ -1,0 +1,13 @@
+{
+  "defaultTitle": "NamasteGo | Global MBA Admissions Guidance",
+  "defaultDescription": "NamasteGo helps ambitious students get into Ivy League and top global business schools with expert MBA admissions guidance, funding plans and a global alumni network.",
+  "defaultOgImage": "/og-image.png",
+  "index": true,
+  "follow": true,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "facebookPixelId": "",
+    "clarityId": ""
+  }
+}

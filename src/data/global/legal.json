@@ -1,0 +1,18 @@
+{
+  "en": {
+    "updatedLabel": "Last updated:",
+    "legalBackLabel": "Back to home",
+    "legalFaqTitle": "Questions about this policy?",
+    "legalFaqText": "Email namastego.us@gmail.com and we will reply within two business days.",
+    "legalContactCta": "Go to contact",
+    "legalContactHref": "/contact/"
+  },
+  "pl": {
+    "updatedLabel": "Last updated:",
+    "legalBackLabel": "Back to home",
+    "legalFaqTitle": "Questions about this policy?",
+    "legalFaqText": "Email namastego.us@gmail.com and we will reply within two business days.",
+    "legalContactCta": "Go to contact",
+    "legalContactHref": "/contact/"
+  }
+}

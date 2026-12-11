@@ -1,0 +1,71 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+import { universities } from "@data/namastego/universities";
+const countries = [...new Set(universities.map((u) => u.country))];
+---
+<PageShell title="Universities and Business Schools | NamasteGo" description="Explore Ivy League and leading global business schools in the USA, Canada, Europe and Asia, with links to each official MBA site." eyebrow="Universities" heading="Ivy League and global business schools" lead="Search our starter directory of leading schools. Every entry links to the official website, where you should confirm current programmes, fees and deadlines." primary={{ label: "Compare Ivy League schools", href: "/universities/ivy-league/" }} secondary={{ label: "Get a shortlist", href: "/book-consultation/" }}>
+  <Section tone="light">
+    <div class="ng-card mb-8 grid gap-4 p-5 sm:grid-cols-[1fr_14rem_14rem]" role="search">
+      <label class="text-sm font-semibold text-brand-dark">Search
+        <input id="u-q" type="search" placeholder="School, university or city" class="ui-form-input mt-1.5 w-full font-normal" />
+      </label>
+      <label class="text-sm font-semibold text-brand-dark">Country
+        <select id="u-country" class="ui-form-input mt-1.5 w-full font-normal"><option value="">All countries</option>{countries.map((c) => <option value={c}>{c}</option>)}</select>
+      </label>
+      <label class="text-sm font-semibold text-brand-dark">Show
+        <select id="u-filter" class="ui-form-input mt-1.5 w-full font-normal"><option value="">All schools</option><option value="ivy">Ivy League only</option><option value="1-year">1-year MBA options</option><option value="2-year">2-year MBAs</option><option value="Executive">Executive MBA</option></select>
+      </label>
+    </div>
+    <p id="u-count" class="mb-4 text-sm text-brand-dark/65" aria-live="polite"></p>
+    <div id="u-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {universities.map((u) => (
+        <article class="ng-card flex flex-col p-6" data-u data-country={u.country} data-ivy={u.ivy ? "1" : "0"} data-text={`${u.name} ${u.school} ${u.city} ${u.country} ${u.mba} ${u.format ?? ""}`.toLowerCase()}>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-accent"><i class="ph ph-map-pin" aria-hidden="true"></i>{u.country}{u.ivy && <span class="rounded-full bg-tertiary/20 px-2 py-0.5 text-[0.65rem] text-on-tertiary-container">Ivy League</span>}</div>
+          <h2 class="font-heading mt-3 text-lg font-extrabold leading-snug text-brand-dark">{u.school.startsWith("No ") ? u.name : u.school}</h2>
+          <p class="mt-1 text-sm text-brand-dark/60">{u.school.startsWith("No ") ? "No business school, " : u.name !== u.school ? `${u.name}, ` : ""}{u.city}</p>
+          <p class="mt-4 text-[0.95rem] text-brand-dark/80">{u.mba}{u.format ? `, ${u.format}` : ""}</p>
+          <a href={u.url} target="_blank" rel="noopener" class="mt-auto pt-5 text-sm font-bold text-brand-accent hover:underline">Official website <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </article>
+      ))}
+    </div>
+    <p id="u-empty" class="hidden py-10 text-center text-brand-dark/60">No schools match. Try another search, or <a href="/book-consultation/" class="underline">ask a counsellor</a>.</p>
+    <p class="mt-10 text-sm text-brand-dark/55">This directory is a starting point, not a ranking. Programme details change; always confirm on the official website. Not seeing a school? We guide applications to many more.</p>
+  </Section>
+  <CtaBand title="Not sure which schools fit you?" text="A counsellor will build a realistic shortlist from your profile, budget and goals." />
+</PageShell>
+
+<script>
+  function initDirectory() {
+    const q = document.getElementById("u-q") as HTMLInputElement | null;
+    if (!q) return;
+    const country = document.getElementById("u-country") as HTMLSelectElement;
+    const filter = document.getElementById("u-filter") as HTMLSelectElement;
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-u]")];
+    const count = document.getElementById("u-count")!;
+    const empty = document.getElementById("u-empty")!;
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) q.value = params.get("q")!;
+    if (params.get("country")) country.value = params.get("country")!;
+    if (params.get("programme")) filter.value = params.get("programme")!;
+    const run = () => {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((c) => {
+        const t = c.dataset.text || "";
+        const f = filter.value;
+        const ok = (!term || t.includes(term)) && (!country.value || c.dataset.country === country.value) &&
+          (!f || (f === "ivy" ? c.dataset.ivy === "1" : f === "1-year" ? /1-year|1 year|10 months|17 months/.test(t) : f === "2-year" ? /2-year|2 years/.test(t) : t.includes(f.toLowerCase())));
+        c.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      count.textContent = `${shown} of ${cards.length} schools`;
+      empty.classList.toggle("hidden", shown > 0);
+    };
+    [q, country, filter].forEach((el) => el.addEventListener("input", run));
+    run();
+  }
+  initDirectory();
+  document.addEventListener("astro:page-load", initDirectory);
+</script>

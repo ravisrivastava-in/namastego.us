@@ -1,0 +1,42 @@
+{
+  "seo": {
+    "title": "Nova, strony internetowe dla ambitnych marek",
+    "description": "Tworzymy nowoczesne strony internetowe, kt\u00f3re wzmacniaj\u0105 wizerunek, przyci\u0105gaj\u0105 klient\u00f3w i wspieraj\u0105 rozw\u00f3j biznesu."
+  },
+  "heading": "Nowe mo\u017cliwo\u015bci dla ambitnych marek",
+  "sections": [
+    {
+      "id": "navbar",
+      "variant": "floating"
+    },
+    {
+      "id": "hero",
+      "variant": "nova"
+    },
+    {
+      "id": "portfolio",
+      "variant": "nova"
+    },
+    {
+      "id": "novaServices",
+      "variant": "default"
+    },
+    {
+      "id": "novaTeam",
+      "variant": "default"
+    },
+    {
+      "id": "faq3",
+      "variant": "default"
+    },
+    {
+      "id": "testimonials",
+      "variant": "v2"
+    },
+    {
+      "id": "footer",
+      "variant": "nova"
+    }
+  ],
+  "enabled": false
+}

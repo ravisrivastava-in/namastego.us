@@ -1,0 +1,63 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import LeadForm from "@components/namastego/LeadForm.astro";
+---
+<PageShell title="MBA Crowdfunding for Students | NamasteGo" description="Verified crowdfunding campaigns help admitted students close the last gap in their MBA funding. Learn how campaigns are checked and how donations work." eyebrow="Crowdfunding" heading="Help a talented student get to campus" lead="Admitted students can raise the final part of their funding from family, friends, alumni and anyone who wants to help. Every campaign is checked before it goes live." primary={{ label: "Start a campaign request", href: "#start" }} secondary={{ label: "I want to donate", href: "#donate" }}>
+  <Section eyebrow="How it works" title="Four steps to a verified campaign" tone="white">
+    <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {[["Request", "The student submits a campaign request with their goals, target amount and how the money will be used."], ["Verify", "NamasteGo checks the student's identity and admission offer, and reviews the budget."], ["Publish", "The approved campaign goes live with the student's story, target and progress."], ["Fund", "Supporters donate through a secure, established payment or crowdfunding platform that holds the money."]].map(([t, d], i) => (
+        <li class="ng-card p-6"><span class="font-heading text-3xl font-extrabold text-tertiary">0{i + 1}</span><h3 class="font-heading mt-2 text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p></li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="campaigns" eyebrow="Live campaigns" title="Verified student campaigns" tone="tint">
+    <div class="ng-card p-8 text-center">
+      <i class="ph ph-hand-heart text-4xl text-brand-accent" aria-hidden="true"></i>
+      <p class="font-heading mt-3 text-xl font-extrabold text-brand-dark">The first verified campaigns are being reviewed</p>
+      <p class="mx-auto mt-2 max-w-xl text-brand-dark/70">Campaigns appear here only after we have checked the student's admission offer and budget. Leave your email below to hear when they go live.</p>
+    </div>
+  </Section>
+
+  <Section id="start" eyebrow="For students" title="Request a campaign" lead="Open to students who hold, or expect soon, an offer from a recognised university. We will contact you about documents; please do not upload passports or bank details here." tone="white">
+    <div class="ng-card p-6 sm:p-8">
+      <LeadForm formId="campaign" subject="NamasteGo: new crowdfunding campaign request" submitLabel="Send campaign request" fields={[
+        { name: "name", label: "Full name", required: true },
+        { name: "email", label: "Email", type: "email", required: true },
+        { name: "phone", label: "Mobile number", type: "tel" },
+        { name: "university", label: "University and programme", required: true },
+        { name: "offer_status", label: "Admission status", type: "select", required: true, options: ["Offer received", "Waiting for decision", "Not yet applied"] },
+        { name: "target_usd", label: "Funding target (USD)", type: "number", required: true },
+        { name: "story", label: "Your goals and how the funds will be used", type: "textarea", required: true },
+      ]} />
+    </div>
+  </Section>
+
+  <Section id="donate" eyebrow="For donors" title="Support a student" lead="Anyone can support a verified campaign: family, friends, alumni, companies and members of the public." tone="light">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="ng-prose">
+        <h3>Where your money goes</h3>
+        <ul>
+          <li>Donations go to the named student's education costs, as set out in their campaign.</li>
+          <li>Payments are handled by a licensed payment or crowdfunding provider. NamasteGo does not hold donations in its own account.</li>
+          <li>Each campaign shows its target and the amount raised.</li>
+        </ul>
+        <h3>Important</h3>
+        <ul>
+          <li>NamasteGo does not guarantee that any campaign will reach its target.</li>
+          <li>Donations are generally not tax-deductible unless a campaign states otherwise.</li>
+          <li>Read the full <a href="/crowdfunding-terms/" class="underline">Crowdfunding Terms</a>.</li>
+        </ul>
+      </div>
+      <div class="ng-card p-6 sm:p-8">
+        <h3 class="font-heading text-lg font-extrabold text-brand-dark">Get notified about new campaigns</h3>
+        <div class="mt-5"><LeadForm formId="donor" subject="NamasteGo: donor interest" submitLabel="Notify me" fields={[
+          { name: "name", label: "Name", required: true },
+          { name: "email", label: "Email", type: "email", required: true },
+          { name: "interest", label: "I am interested as", type: "select", options: ["Individual donor", "Alumnus or alumna", "Company or foundation"], full: true },
+        ]} /></div>
+      </div>
+    </div>
+  </Section>
+</PageShell>

@@ -1,0 +1,48 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+import Button from "@components/ui/atoms/Button.astro";
+import { packages } from "@data/namastego/packages";
+---
+<PageShell title="Services and Packages | NamasteGo" description="MBA admissions guidance packages: Starter, Professional, Premium and Personal Support. Fees in USD; pay by PayPal, card or Apple Pay." eyebrow="Our services" heading="Guidance packages for every stage" lead="Choose the level of support you need. Your counsellor confirms the right package and price after your first consultation." primary={{ label: "Book a Consultation", href: "/book-consultation/" }}>
+  <Section tone="light">
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {packages.map((p) => (
+        <article class={`ng-card flex flex-col p-7 ${p.featured ? "!border-brand-accent ring-2 ring-brand-accent/30" : ""}`}>
+          {p.featured && <span class="mb-3 self-start rounded-full bg-brand-accent px-3 py-1 text-xs font-bold text-white">Most complete</span>}
+          <h2 class="font-heading text-2xl font-extrabold text-brand-dark">{p.name}</h2>
+          <p class="mt-1 text-brand-dark/65">{p.tagline}</p>
+          <ul class="mt-6 grid gap-2.5 text-[0.95rem] text-brand-dark/85">
+            {p.items.map((i) => <li class="flex gap-2.5"><i class="ph ph-check mt-1 text-brand-accent" aria-hidden="true"></i>{i}</li>)}
+          </ul>
+          <div class="mt-auto pt-7">
+            <p class="text-sm font-semibold text-brand-dark">Fee: quoted in USD after consultation</p>
+            <Button href={`/book-consultation/?package=${encodeURIComponent(p.name)}`} class="mt-4 w-full" variant={p.featured ? "accent" : "primary"}>Choose {p.name.split(" ")[0]}</Button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-brand-dark/70">
+      <span class="font-semibold text-brand-dark">Secure payment:</span>
+      <span><i class="ph ph-paypal-logo" aria-hidden="true"></i> PayPal</span>
+      <span><i class="ph ph-credit-card" aria-hidden="true"></i> Credit and debit cards</span>
+      <span><i class="ph ph-apple-logo" aria-hidden="true"></i> Apple Pay</span>
+      <a href="/refund-policy/" class="underline">Refund and cancellation policy</a>
+    </div>
+  </Section>
+  <Section eyebrow="Also available" title="Single services" tone="white">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[["One-off consultation", "A focused session on any question: schools, tests, essays or funding."], ["Essay and CV review", "Detailed feedback on one school's essays or your MBA CV."], ["Interview practice", "Mock interviews with feedback, by school."], ["Funding plan review", "A cost estimate, funding options and gap analysis for your target schools."]].map(([t, d]) => (
+        <div class="ng-card p-6"><h3 class="font-heading text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p></div>
+      ))}
+    </div>
+  </Section>
+  <Section tone="tint">
+    <div class="ng-card p-7 sm:p-9">
+      <h2 class="font-heading text-xl font-extrabold text-brand-dark">What we never promise</h2>
+      <p class="mt-3 text-brand-dark/75">No package guarantees admission, scholarships, crowdfunding success, visas, jobs or access to particular alumni. Admission decisions belong to universities alone. See our <a href="/disclaimer/" class="underline">service disclaimer</a>.</p>
+    </div>
+  </Section>
+  <CtaBand />
+</PageShell>

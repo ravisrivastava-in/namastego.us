@@ -1,0 +1,16 @@
+---
+import Button from "@components/ui/atoms/Button.astro";
+interface Props { title?: string; text?: string; label?: string; href?: string }
+const { title = "Talk to a NamasteGo counsellor", text = "Book a consultation and get a clear plan: schools, tests, timeline and funding.", label = "Book a Consultation", href = "/book-consultation/" } = Astro.props;
+---
+<section class="bg-brand-light py-14">
+  <div class="ui-container ng-wide">
+    <div class="flex flex-col items-start justify-between gap-6 rounded-[var(--rounded-lg)] bg-brand-cream p-8 sm:p-10 lg:flex-row lg:items-center">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-[clamp(1.5rem,2.6vw,2.1rem)] font-extrabold tracking-[-0.03em] text-brand-dark">{title}</h2>
+        <p class="mt-2 text-brand-dark/70">{text}</p>
+      </div>
+      <Button href={href} variant="primary" size="lg">{label}</Button>
+    </div>
+  </div>
+</section>

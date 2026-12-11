@@ -1,0 +1,26 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import LeadForm from "@components/namastego/LeadForm.astro";
+import company from "@data/global/company.json";
+---
+<PageShell title="Contact NamasteGo" description="Contact NamasteGo about MBA admissions guidance, funding, crowdfunding, mentoring or partnerships." eyebrow="Contact us" heading="We would love to hear from you" lead="Questions about schools, funding, mentoring or partnerships? Send us a message and we will reply within two business days.">
+  <Section tone="light">
+    <div class="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div class="ng-card p-6 sm:p-8">
+        <LeadForm formId="contact" subject="NamasteGo: website enquiry" submitLabel="Send message" fields={[
+          { name: "name", label: "Full name", required: true },
+          { name: "email", label: "Email", type: "email", required: true },
+          { name: "phone", label: "Mobile number (with country code)", type: "tel" },
+          { name: "topic", label: "Topic", type: "select", options: ["MBA admissions", "Funding and scholarships", "Crowdfunding", "Mentoring", "Partnership", "Other"] },
+          { name: "message", label: "Message", type: "textarea", required: true },
+        ]} />
+      </div>
+      <aside class="grid content-start gap-4">
+        <div class="ng-card p-6"><i class="ph ph-envelope-simple text-2xl text-brand-accent" aria-hidden="true"></i><p class="mt-2 font-semibold text-brand-dark">Email</p><a href={`mailto:${company.email}`} class="text-brand-accent underline">{company.email}</a></div>
+        <div class="ng-card p-6"><i class="ph ph-map-pin text-2xl text-brand-accent" aria-hidden="true"></i><p class="mt-2 font-semibold text-brand-dark">Location</p><p class="text-brand-dark/75">New York, USA. We work with students worldwide, online.</p></div>
+        <div class="ng-card p-6"><i class="ph ph-calendar-check text-2xl text-brand-accent" aria-hidden="true"></i><p class="mt-2 font-semibold text-brand-dark">Prefer to talk?</p><a href="/book-consultation/" class="text-brand-accent underline">Book a consultation</a></div>
+      </aside>
+    </div>
+  </Section>
+</PageShell>

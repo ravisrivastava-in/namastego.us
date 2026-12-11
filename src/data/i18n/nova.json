@@ -1,0 +1,602 @@
+{
+  "pl": {
+    "page": {
+      "title": "NamasteGo | Ivy League and Global MBA Admissions Guidance",
+      "description": "Expert MBA admissions guidance for Ivy League and top global business schools, with funding plans, verified crowdfunding and a global alumni network.",
+      "heading": "Your Global MBA Journey Starts Here"
+    },
+    "demoBanner": {
+      "label": "This template was designed and built by WebScale.",
+      "downloadLabel": "Download template",
+      "downloadHref": "https://github.com/themewagon/nova-astro",
+      "customizeLabel": "Request customization",
+      "customizeHref": "https://webscale.pl/?utm_source=nova-demo&utm_medium=banner&utm_campaign=t001-nova-custom"
+    },
+    "navigation": {
+      "menu": [
+        {
+          "label": "Universities",
+          "href": "/universities/"
+        },
+        {
+          "label": "Countries",
+          "href": "/countries/"
+        },
+        {
+          "label": "MBA Guidance",
+          "href": "/mba-guidance/"
+        },
+        {
+          "label": "Funding",
+          "href": "/funding/"
+        },
+        {
+          "label": "Alumni",
+          "href": "/alumni/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ],
+      "cta": {
+        "label": "Book Consultation",
+        "hoverLabel": "Let's talk",
+        "href": "/book-consultation/"
+      },
+      "aria": {
+        "menuOpen": "Open navigation menu",
+        "menuClose": "Close menu",
+        "menuExpand": "Expand submenu",
+        "navMain": "Main navigation",
+        "drawer": "Navigation menu"
+      },
+      "languageLabel": "Choose language"
+    },
+    "sections": {
+      "nova-hero-wireframe": {
+        "eyebrow": "IVY LEAGUE  /  GLOBAL MBA  /  FUNDING",
+        "heading": "Your Global MBA",
+        "headingAccent": "Journey Starts Here",
+        "description": "Discover world-class business schools, understand your admission chances, plan how to pay for it and connect with mentors who have walked the path.",
+        "primaryCTA": {
+          "label": "Explore Universities",
+          "href": "/universities/"
+        },
+        "secondaryCTA": {
+          "label": "Book a Consultation",
+          "href": "/book-consultation/"
+        },
+        "trustedBy": "Destinations",
+        "trustItems": [
+          "USA",
+          "CANADA",
+          "UK",
+          "EUROPE",
+          "ASIA"
+        ],
+        "image": "/assets/images/t001-nova/t001-nova-hero.webp",
+        "imageAlt": "MBA applicant planning applications on a laptop",
+        "stats": [
+          {
+            "value": "6 of 8",
+            "label": "Ivy League schools run a full-time MBA"
+          },
+          {
+            "value": "15",
+            "label": "Study destinations covered"
+          },
+          {
+            "value": "4",
+            "label": "Guidance packages"
+          },
+          {
+            "value": "1:1",
+            "label": "Personal counselling"
+          }
+        ]
+      },
+      "nova-projects": {
+        "title": "Turning ideas into real outcomes",
+        "description": "We combine strategic thinking, refined design and modern technology to create websites that look great and deliver measurable value.",
+        "linkLabel": "See selected work",
+        "linkHref": "#realizacje",
+        "items": [
+          {
+            "category": "Websites",
+            "title": "A premium brand with a new website",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "Laptop showing a website project"
+          },
+          {
+            "category": "Brand identity",
+            "title": "A new identity for an ambitious brand",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "Modern building used as a project example"
+          }
+        ]
+      },
+      "nova-services": {
+        "title": "Why NamasteGo",
+        "description": "End-to-end support, from your first school search to your first day on campus.",
+        "linkLabel": "See our services",
+        "linkHref": "/services/",
+        "items": [
+          {
+            "number": "01.",
+            "icon": "graduation-cap",
+            "title": "University guidance",
+            "description": "Honest, current information on Ivy League and leading business schools in the US, Canada, Europe and Asia, so you choose schools that fit."
+          },
+          {
+            "number": "02.",
+            "icon": "user-focus",
+            "title": "Admissions support",
+            "description": "Profile review, school shortlist, essays, CV, recommendations and interview practice with a counsellor who knows your story."
+          },
+          {
+            "number": "03.",
+            "icon": "piggy-bank",
+            "title": "Funding and planning",
+            "description": "Scholarships, education loans, sponsorship and verified crowdfunding, built into a funding plan you can actually follow."
+          },
+          {
+            "number": "04.",
+            "icon": "globe-hemisphere-west",
+            "title": "Alumni network",
+            "description": "Advice from real alumni and professionals, plus practical help with travel, housing and arrival for students who need it."
+          }
+        ]
+      },
+      "nova-team": {
+        "title": "People who create value",
+        "description": "We are a team of specialists who combine a passion for technology with a sharp eye for good design. Every project is shaped around the brand, its goals and its audience.",
+        "image": "/assets/images/t001-nova/t001-nova-about-team.webp",
+        "imageAlt": "Nova team working on a project",
+        "checks": [
+          "Strategic thinking",
+          "Tailored approach",
+          "Real support"
+        ],
+        "teamCount": "10+",
+        "teamLabel": "specialists on the team",
+        "teamAriaLabel": "Our team",
+        "teamAvatars": [
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-01@220.webp",
+            "alt": "Nova team member"
+          },
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-02@220.webp",
+            "alt": "Nova team member"
+          },
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-03@220.webp",
+            "alt": "Nova team member"
+          }
+        ],
+        "buttonLabel": "Meet the team",
+        "buttonHref": "#zespol"
+      },
+      "faq3": {
+        "title": "Frequently asked questions",
+        "description": "Straight answers about how NamasteGo works.",
+        "tagline": "FAQ",
+        "items": [
+          {
+            "q": "Do you guarantee admission to an Ivy League school?",
+            "a": "No. No honest adviser can. Admission decisions belong to each school. We help you choose the right schools and present your strongest possible application."
+          },
+          {
+            "q": "Do all Ivy League universities offer an MBA?",
+            "a": "No. Harvard, Wharton (Penn), Columbia, Dartmouth (Tuck), Cornell (Johnson) and Yale offer full-time MBAs. Princeton and Brown do not run a standalone full-time MBA."
+          },
+          {
+            "q": "Can you help me study outside the US?",
+            "a": "Yes. We guide students to strong options in Canada, the UK, Europe and Asia, including one-year MBAs and destinations closer to home."
+          },
+          {
+            "q": "How do I pay for your services?",
+            "a": "Fees are in US dollars. You can pay by PayPal, credit or debit card, or Apple Pay. Your counsellor confirms the package and price after your first consultation."
+          },
+          {
+            "q": "Can NamasteGo fund my MBA?",
+            "a": "We do not lend money. We help you find scholarships, licensed lenders, employer sponsorship and verified crowdfunding, and build a funding plan around them."
+          },
+          {
+            "q": "Do you support younger students and their families?",
+            "a": "Yes. We support every student who needs help. For students under 18, a parent or guardian takes part in decisions and agrees to any purchase."
+          }
+        ]
+      },
+      "testimonial-v2": {
+        "title": "Reviews that say more",
+        "description": "See how working with us translated into a stronger image and better results for our clients.",
+        "tagline": "Client reviews",
+        "avatarAltPrefix": "Photo of",
+        "items": [
+          {
+            "quote": "The new website finally gave our communication a clear structure and started bringing better enquiries from the first week.",
+            "author": "Anna Kowalska",
+            "initials": "AK",
+            "role": "Founder of a premium brand",
+            "avatar": "https://i.pravatar.cc/150?u=anna-kowalska"
+          },
+          {
+            "quote": "The process was focused, efficient and very well guided. We received a website that genuinely fits our brand.",
+            "author": "Michal Nowak",
+            "initials": "MN",
+            "role": "Operations director",
+            "avatar": "https://i.pravatar.cc/150?u=michal-nowak"
+          },
+          {
+            "quote": "We can finally present our work in a way that reflects its quality. Clients noticed the difference straight away.",
+            "author": "Karolina Wojcik",
+            "initials": "KW",
+            "role": "Studio owner",
+            "avatar": "https://i.pravatar.cc/150?u=karolina-wojcik"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "eyebrow": "Dream global. Get guided. Go further.",
+      "heading": "Build your global future",
+      "description": "Tell us where you want to study and we will map the route: schools, tests, applications and funding.",
+      "primaryLabel": "Start Your Journey",
+      "primaryHref": "/book-consultation/",
+      "secondaryLabel": "Explore Funding",
+      "secondaryHref": "/funding/",
+      "legalLinks": [
+        {
+          "label": "Privacy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund-policy/"
+        },
+        {
+          "label": "Disclaimer",
+          "href": "/disclaimer/"
+        }
+      ],
+      "footerLinks": [
+        {
+          "label": "Services",
+          "href": "/services/"
+        },
+        {
+          "label": "Crowdfunding",
+          "href": "/crowdfunding/"
+        },
+        {
+          "label": "Create profile",
+          "href": "/register/"
+        },
+        {
+          "label": "Founder",
+          "href": "/founder/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ],
+      "ariaLegal": "Legal documents",
+      "ariaNavigation": "Footer navigation",
+      "copyright": "NamasteGo. All rights reserved.",
+      "attributionPrefix": "",
+      "attributionLinkLabel": "namastego.us@gmail.com",
+      "attributionLinkHref": "mailto:namastego.us@gmail.com"
+    }
+  },
+  "en": {
+    "page": {
+      "title": "NamasteGo | Ivy League and Global MBA Admissions Guidance",
+      "description": "Expert MBA admissions guidance for Ivy League and top global business schools, with funding plans, verified crowdfunding and a global alumni network.",
+      "heading": "Your Global MBA Journey Starts Here"
+    },
+    "demoBanner": {
+      "label": "This template was designed and built by WebScale.",
+      "downloadLabel": "Download template",
+      "downloadHref": "https://github.com/themewagon/nova-astro",
+      "customizeLabel": "Request customization",
+      "customizeHref": "https://webscale.pl/?utm_source=nova-demo&utm_medium=banner&utm_campaign=t001-nova-custom"
+    },
+    "navigation": {
+      "menu": [
+        {
+          "label": "Universities",
+          "href": "/universities/"
+        },
+        {
+          "label": "Countries",
+          "href": "/countries/"
+        },
+        {
+          "label": "MBA Guidance",
+          "href": "/mba-guidance/"
+        },
+        {
+          "label": "Funding",
+          "href": "/funding/"
+        },
+        {
+          "label": "Alumni",
+          "href": "/alumni/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ],
+      "cta": {
+        "label": "Book Consultation",
+        "hoverLabel": "Let's talk",
+        "href": "/book-consultation/"
+      },
+      "aria": {
+        "menuOpen": "Open navigation menu",
+        "menuClose": "Close menu",
+        "menuExpand": "Expand submenu",
+        "navMain": "Main navigation",
+        "drawer": "Navigation menu"
+      },
+      "languageLabel": "Choose language"
+    },
+    "sections": {
+      "nova-hero-wireframe": {
+        "eyebrow": "IVY LEAGUE  /  GLOBAL MBA  /  FUNDING",
+        "heading": "Your Global MBA",
+        "headingAccent": "Journey Starts Here",
+        "description": "Discover world-class business schools, understand your admission chances, plan how to pay for it and connect with mentors who have walked the path.",
+        "primaryCTA": {
+          "label": "Explore Universities",
+          "href": "/universities/"
+        },
+        "secondaryCTA": {
+          "label": "Book a Consultation",
+          "href": "/book-consultation/"
+        },
+        "trustedBy": "Destinations",
+        "trustItems": [
+          "USA",
+          "CANADA",
+          "UK",
+          "EUROPE",
+          "ASIA"
+        ],
+        "image": "/assets/images/t001-nova/t001-nova-hero.webp",
+        "imageAlt": "MBA applicant planning applications on a laptop",
+        "stats": [
+          {
+            "value": "6 of 8",
+            "label": "Ivy League schools run a full-time MBA"
+          },
+          {
+            "value": "15",
+            "label": "Study destinations covered"
+          },
+          {
+            "value": "4",
+            "label": "Guidance packages"
+          },
+          {
+            "value": "1:1",
+            "label": "Personal counselling"
+          }
+        ]
+      },
+      "nova-projects": {
+        "title": "Turning ideas into real outcomes",
+        "description": "We combine strategic thinking, refined design and modern technology to create websites that look great and deliver measurable value.",
+        "linkLabel": "See selected work",
+        "linkHref": "#realizacje",
+        "items": [
+          {
+            "category": "Websites",
+            "title": "A premium brand with a new website",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "Laptop showing a website project"
+          },
+          {
+            "category": "Brand identity",
+            "title": "A new identity for an ambitious brand",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "Modern building used as a project example"
+          }
+        ]
+      },
+      "nova-services": {
+        "title": "Why NamasteGo",
+        "description": "End-to-end support, from your first school search to your first day on campus.",
+        "linkLabel": "See our services",
+        "linkHref": "/services/",
+        "items": [
+          {
+            "number": "01.",
+            "icon": "graduation-cap",
+            "title": "University guidance",
+            "description": "Honest, current information on Ivy League and leading business schools in the US, Canada, Europe and Asia, so you choose schools that fit."
+          },
+          {
+            "number": "02.",
+            "icon": "user-focus",
+            "title": "Admissions support",
+            "description": "Profile review, school shortlist, essays, CV, recommendations and interview practice with a counsellor who knows your story."
+          },
+          {
+            "number": "03.",
+            "icon": "piggy-bank",
+            "title": "Funding and planning",
+            "description": "Scholarships, education loans, sponsorship and verified crowdfunding, built into a funding plan you can actually follow."
+          },
+          {
+            "number": "04.",
+            "icon": "globe-hemisphere-west",
+            "title": "Alumni network",
+            "description": "Advice from real alumni and professionals, plus practical help with travel, housing and arrival for students who need it."
+          }
+        ]
+      },
+      "nova-team": {
+        "title": "People who create value",
+        "description": "We are a team of specialists who combine a passion for technology with a sharp eye for good design. Every project is shaped around the brand, its goals and its audience.",
+        "image": "/assets/images/t001-nova/t001-nova-about-team.webp",
+        "imageAlt": "Nova team working on a project",
+        "checks": [
+          "Strategic thinking",
+          "Tailored approach",
+          "Real support"
+        ],
+        "teamCount": "10+",
+        "teamLabel": "specialists on the team",
+        "teamAriaLabel": "Our team",
+        "teamAvatars": [
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-01@220.webp",
+            "alt": "Nova team member"
+          },
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-02@220.webp",
+            "alt": "Nova team member"
+          },
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-03@220.webp",
+            "alt": "Nova team member"
+          }
+        ],
+        "buttonLabel": "Meet the team",
+        "buttonHref": "#zespol"
+      },
+      "faq3": {
+        "title": "Frequently asked questions",
+        "description": "Straight answers about how NamasteGo works.",
+        "tagline": "FAQ",
+        "items": [
+          {
+            "q": "Do you guarantee admission to an Ivy League school?",
+            "a": "No. No honest adviser can. Admission decisions belong to each school. We help you choose the right schools and present your strongest possible application."
+          },
+          {
+            "q": "Do all Ivy League universities offer an MBA?",
+            "a": "No. Harvard, Wharton (Penn), Columbia, Dartmouth (Tuck), Cornell (Johnson) and Yale offer full-time MBAs. Princeton and Brown do not run a standalone full-time MBA."
+          },
+          {
+            "q": "Can you help me study outside the US?",
+            "a": "Yes. We guide students to strong options in Canada, the UK, Europe and Asia, including one-year MBAs and destinations closer to home."
+          },
+          {
+            "q": "How do I pay for your services?",
+            "a": "Fees are in US dollars. You can pay by PayPal, credit or debit card, or Apple Pay. Your counsellor confirms the package and price after your first consultation."
+          },
+          {
+            "q": "Can NamasteGo fund my MBA?",
+            "a": "We do not lend money. We help you find scholarships, licensed lenders, employer sponsorship and verified crowdfunding, and build a funding plan around them."
+          },
+          {
+            "q": "Do you support younger students and their families?",
+            "a": "Yes. We support every student who needs help. For students under 18, a parent or guardian takes part in decisions and agrees to any purchase."
+          }
+        ]
+      },
+      "testimonial-v2": {
+        "title": "Reviews that say more",
+        "description": "See how working with us translated into a stronger image and better results for our clients.",
+        "tagline": "Client reviews",
+        "avatarAltPrefix": "Photo of",
+        "items": [
+          {
+            "quote": "The new website finally gave our communication a clear structure and started bringing better enquiries from the first week.",
+            "author": "Anna Kowalska",
+            "initials": "AK",
+            "role": "Founder of a premium brand",
+            "avatar": "https://i.pravatar.cc/150?u=anna-kowalska"
+          },
+          {
+            "quote": "The process was focused, efficient and very well guided. We received a website that genuinely fits our brand.",
+            "author": "Michal Nowak",
+            "initials": "MN",
+            "role": "Operations director",
+            "avatar": "https://i.pravatar.cc/150?u=michal-nowak"
+          },
+          {
+            "quote": "We can finally present our work in a way that reflects its quality. Clients noticed the difference straight away.",
+            "author": "Karolina Wojcik",
+            "initials": "KW",
+            "role": "Studio owner",
+            "avatar": "https://i.pravatar.cc/150?u=karolina-wojcik"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "eyebrow": "Dream global. Get guided. Go further.",
+      "heading": "Build your global future",
+      "description": "Tell us where you want to study and we will map the route: schools, tests, applications and funding.",
+      "primaryLabel": "Start Your Journey",
+      "primaryHref": "/book-consultation/",
+      "secondaryLabel": "Explore Funding",
+      "secondaryHref": "/funding/",
+      "legalLinks": [
+        {
+          "label": "Privacy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund-policy/"
+        },
+        {
+          "label": "Disclaimer",
+          "href": "/disclaimer/"
+        }
+      ],
+      "footerLinks": [
+        {
+          "label": "Services",
+          "href": "/services/"
+        },
+        {
+          "label": "Crowdfunding",
+          "href": "/crowdfunding/"
+        },
+        {
+          "label": "Create profile",
+          "href": "/register/"
+        },
+        {
+          "label": "Founder",
+          "href": "/founder/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ],
+      "ariaLegal": "Legal documents",
+      "ariaNavigation": "Footer navigation",
+      "copyright": "NamasteGo. All rights reserved.",
+      "attributionPrefix": "",
+      "attributionLinkLabel": "namastego.us@gmail.com",
+      "attributionLinkHref": "mailto:namastego.us@gmail.com"
+    }
+  }
+}

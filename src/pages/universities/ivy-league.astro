@@ -1,0 +1,39 @@
+---
+import PageShell from "@components/namastego/PageShell.astro";
+import Section from "@components/namastego/Section.astro";
+import CtaBand from "@components/namastego/CtaBand.astro";
+import { universities } from "@data/namastego/universities";
+const ivy = universities.filter((u) => u.ivy);
+---
+<PageShell title="Ivy League MBA Programmes Compared | NamasteGo" description="Which Ivy League universities offer an MBA? Harvard, Wharton, Columbia, Tuck, Johnson and Yale do. Princeton and Brown do not run a full-time MBA." eyebrow="Ivy League" heading="Which Ivy League schools offer an MBA?" lead="Six of the eight Ivy League universities run a full-time MBA. Princeton and Brown do not. Here is the full picture." breadcrumb={[{ label: "Universities", href: "/universities/" }, { label: "Ivy League", href: "/universities/ivy-league/" }]}>
+  <Section tone="white">
+    <div class="overflow-x-auto rounded-[var(--rounded-lg)] border border-brand-dark/10">
+      <table class="ng-table min-w-[44rem]">
+        <thead><tr><th>University</th><th>Business school</th><th>Full-time MBA</th><th>What is offered</th><th>Official site</th></tr></thead>
+        <tbody>
+          {ivy.map((u) => {
+            const has = !u.school.startsWith("No ");
+            return (
+              <tr>
+                <td class="font-semibold text-brand-dark">{u.name}</td>
+                <td>{has ? u.school : "None"}</td>
+                <td>{has ? <span class="font-semibold text-success"><i class="ph ph-check-circle" aria-hidden="true"></i> Yes</span> : <span class="font-semibold text-error"><i class="ph ph-x-circle" aria-hidden="true"></i> No</span>}</td>
+                <td>{u.mba}{u.format ? `, ${u.format}` : ""}</td>
+                <td><a href={u.url} target="_blank" rel="noopener">{u.url.replace("https://", "")}</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm text-brand-dark/55">Always confirm programme formats, intakes, fees and deadlines on each school's official website before applying.</p>
+  </Section>
+  <Section eyebrow="What Ivy MBAs look for" title="Common requirements" lead="Each school sets its own rules. These are the elements most top MBA applications include." tone="tint">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {[["Undergraduate degree", "A bachelor's degree, with your full academic transcript."], ["GMAT, GRE or EA score", "Most schools accept GMAT or GRE; some accept the Executive Assessment or offer waivers. Check each school."], ["Work experience", "Most full-time MBA students have several years of professional experience."], ["Essays", "School-specific essays on your goals, leadership and fit."], ["Recommendations", "Usually from supervisors who know your work well."], ["English proficiency", "TOEFL, IELTS or similar, unless your degree was taught in English. Rules vary."]].map(([t, d]) => (
+        <div class="ng-card p-6"><h3 class="font-heading text-lg font-extrabold text-brand-dark">{t}</h3><p class="mt-2 text-sm text-brand-dark/70">{d}</p></div>
+      ))}
+    </div>
+  </Section>
+  <CtaBand title="Aiming for the Ivy League?" text="Get an honest assessment of your profile and a plan for every round." />
+</PageShell>
